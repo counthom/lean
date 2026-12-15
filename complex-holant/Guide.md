@@ -44,12 +44,12 @@ Along each path at most $v$ edge occurrences can take part in measurement stages
 Write $B=|E|(2^{d-1}-1)$ for the input edge set $E$. Each path $p$ of the calculation that reaches a walk leaf gives one family of consistent active assignments $A_p$. Its divisor $a_p$ is the product of the dimensions of the auxiliary circuits on that path. [Flattening the tree](Holant/GraphFlatten.lean) gives
 
 $$
-\operatorname{Hol}(F;G)=
+\mathrm{Hol}(F;G)=
 \sum_{(p,t)\,\colon\, t\in A_p}
 \frac{1}{a_p}
 \prod_v c_{p,v}(t_v)
 \prod_{C\text{ active at }t}
-\operatorname{tr}\!\left(\prod_{i\in C}^{\longrightarrow}M_{p,i}(t)\right).
+\mathrm{tr}\left(\prod_{i\in C}^{\longrightarrow}M_{p,i}(t)\right).
 $$
 
 The [summands](Holant/GraphTermCount.lean) use the actual [walk formula](Holant/GraphCircuits.lean) at a [leaf](Holant/GraphLeafSum.lean). A zero certificate contributes no summands. The theorem [**Instance.Tree.specification**](Holant/InstanceFormula.lean) gives four bounds.
@@ -106,7 +106,7 @@ Each edge of dimension $r$ carries [weight](Holant/GraphBudget.lean) $2^{r-1}-1$
 
 [**Faces.full_on_support**](Holant/ChosenPhysical.lean) concerns a full input with one measured device on arbitrarily many edges, with residual data on the other edges. Fix an old sector on every edge, with value $Z$. The sector labels are local at their vertices. A loop has two separate incidences.
 
-* [Grouping copies](Holant/TiedRetained.lean) leaves every retained cut full. The scheme in [TiedSites](Holant/TiedSites.lean) puts all copies of a measured slot on one wire. A cut at one retained strand with old return $M$ gives the new return $(\operatorname{tr} M)^{m-1}M$ up to reindexing. [Trace visibility](Holant/TraceVisibility.lean) recovers the identity.
+* [Grouping copies](Holant/TiedRetained.lean) leaves every retained cut full. The scheme in [TiedSites](Holant/TiedSites.lean) puts all copies of a measured slot on one wire. A cut at one retained strand with old return $M$ gives the new return $(\mathrm{tr}\,M)^{m-1}M$ up to reindexing. [Trace visibility](Holant/TraceVisibility.lean) recovers the identity.
 * [Recombining the line projections](Holant/PowerIdentity.lean) recovers the grouped tensor at every vertex. The [refinement theorem](Holant/CoarseReturns.lean) allows oblique coordinates and passes through simultaneous orbit limits. Thus [aligned_full](Holant/PowerMeasured.lean) provides the ordinary cuts for applying the residual walk formula to all the support outcomes together.
 * [The two closed sums](Holant/ChosenBranches.lean) give $Z^m$ on the support side and $Z$ times the product of circuit dimensions on the opposite side. If $Z\ne 0$, some support outcome has nonzero value.
 * [An expansion of the open tensor](Holant/TwistPhysicalFormula.lean) uses one shift on each dummy circuit. It holds for arbitrary matrices on the different sheets. The [line factors](Holant/CarrierMixed.lean) give the prescribed entries for independently chosen ray labels at opposite ends. [The resulting polynomial](Holant/FaceExpansion.lean) respects the changes of coordinates at the retained slots. [The support implication](Holant/PhaseSurvival.lean) gives identity returns at every retained end in its selected sector of the exposed opposite graph.
@@ -140,13 +140,13 @@ The proof includes the construction of the necessary new names. It assumes neith
 For a block gate $H$ write $S_x$ for the shared Schmidt space and $U_x,V_x$ for the two private spaces. [Both ranks](Holant/BlockRanks.lean) are exact, even if part of the ambient space is unused.
 
 $$
- \operatorname{rank} H=\sum_x \dim U_x\dim V_x,\qquad
- \operatorname{rank} H_{\mathrm{flat}}=\sum_x(\dim S_x)^2.
+ \mathrm{rank}\,H=\sum_x \dim U_x\dim V_x,\qquad
+ \mathrm{rank}\,H_{\mathrm{flat}}=\sum_x(\dim S_x)^2.
 $$
 
 The second identity follows by [recovering both Schmidt indices](Holant/BlockLeg.lean) from each side of the flattening. [Two singular projectors](Holant/SingularBlocks.lean) show why positive definiteness is needed in the obstruction. The projector for the state $(3|00\rangle+4|11\rangle)/5$ has ranks $1$ and $4$. Projection onto the two matching classical labels has ranks $2$ and $2$. Both have block form. [The empty collection of sectors](Holant/Lift.lean) gives zero.
 
-[The joint example](Holant/BooleanCheck.lean) uses two copies of ternary equality and one binary table $M$. The diagram has diagonal entries $M_{ij}$ and its flattening has rank exactly $\operatorname{rank} M$. When all entries are positive and that rank exceeds one, the proof gives the obstruction for **any set containing both signatures**. It specializes to the two-element set in [the manuscript](https://github.com/radomite/algebraic-complexity/blob/157af395e75a6b4ec5f5b9e81bec02abf8222704/holant/complex-holant.tex) with $M=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$.
+[The joint example](Holant/BooleanCheck.lean) uses two copies of ternary equality and one binary table $M$. The diagram has diagonal entries $M_{ij}$ and its flattening has rank exactly $\mathrm{rank}\,M$. When all entries are positive and that rank exceeds one, the proof gives the obstruction for **any set containing both signatures**. It specializes to the two-element set in [the manuscript](https://github.com/radomite/algebraic-complexity/blob/157af395e75a6b4ec5f5b9e81bec02abf8222704/holant/complex-holant.tex) with $M=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$.
 
 ## Balance over the signature field
 
@@ -207,7 +207,7 @@ The [frame lift](Holant/FrameLimit.lean) and [joint correction](Holant/PatternLi
 
 ### Tied copies and fixed choices
 
-**[Tied.full](Holant/TiedFull.lean)** proves that every cut stays full on each separate copy, even when the copies at each vertex must use the same local label. [Copying the drawing](Holant/TiedDrawing.lean) and [closing the other copies](Holant/TiedGrid.lean) replace $M$ by $(\operatorname{tr} M)^{m-1} M$. [Visibility.visible](Holant/TraceVisibility.lean) treats arbitrary multiplicative sets of complex matrices. If their span contains identity, any multiplicatively closed complex subspace containing all members with nonzero trace contains identity as well. This recovers the missing directions without dividing by a zero trace.
+**[Tied.full](Holant/TiedFull.lean)** proves that every cut stays full on each separate copy, even when the copies at each vertex must use the same local label. [Copying the drawing](Holant/TiedDrawing.lean) and [closing the other copies](Holant/TiedGrid.lean) replace $M$ by $(\mathrm{tr}\,M)^{m-1} M$. [Visibility.visible](Holant/TraceVisibility.lean) treats arbitrary multiplicative sets of complex matrices. If their span contains identity, any multiplicatively closed complex subspace containing all members with nonzero trace contains identity as well. This recovers the missing directions without dividing by a zero trace.
 
 **[Family.walks_and_returns](Holant/FixedCircuits.lean)** gives a stronger statement at a residual leaf. At the common minimum, choose one nonzero word per vertex with matching edge sectors. [Normalizing each word](Holant/FixedBalance.lean) gives a balanced list because the normalized marginal depends only on the sector. [An invertible cut drawing](Holant/FixedInvertible.lean) exists on every occupied sector of the original list, using only the selected vertex tables. The assertion holds even if the scalar for that assignment vanishes by cancellation. A nonzero scalar implies these admissibility conditions.
 
@@ -219,7 +219,7 @@ The [common pair table](Holant/AtomTable.lean) depends on the slots, endpoint se
 
 $$
   Z(t)=\prod_v c_v(t_v)\prod_{C\text{ active at }t}
-  \operatorname{tr}\!\left(\prod_{p\in C}^{\longrightarrow}M_p(t)\right).
+  \mathrm{tr}\left(\prod_{p\in C}^{\longrightarrow}M_p(t)\right).
 $$
 
 All other assignments contribute zero. A single minimum, list of walks and set of pair tables works simultaneously for every assignment, even when a weight couples different vertices. The sum of the periods of the directed walks is bounded by the sum of $\lfloor\log_2\dim V\rfloor$ over directed edge sectors.
